@@ -32,7 +32,7 @@ export default function MessagesView({ tasks, stats, onAddTask, onDeleteTask, us
     return [
       {
         id: 1,
-        text: "Hey! I'm your tuduyu assistant.\n\nSay **\"add [task] in [time]\"** to create tasks quickly.\nExamples:\n- \"add Buy groceries in 2 hours\"\n- \"add Team meeting tomorrow\"\n- \"add Submit report in 3 days\"\n\nOr say \"help\" for more options.",
+        text: "Hey! I'm your tuduyu assistant.\n\nSay **\"add [task] in [time]\"** to create tasks quickly, or **\"delete [task]\"** to remove them.\nExamples:\n- \"add Buy groceries in 2 hours\"\n- \"delete Buy groceries\"\n\nOr say \"help\" for more options.",
         sender: 'system',
         time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
       },
@@ -165,7 +165,7 @@ export default function MessagesView({ tasks, stats, onAddTask, onDeleteTask, us
             body: JSON.stringify({
               model: 'llama-3.1-8b-instant',
               messages: [
-                { role: 'system', content: 'You are Tuduyu AI, a world-class productivity and task management assistant. Keep responses extremely concise. IMPORTANT: You CANNOT create tasks yourself. If the user asks you to add a task, you MUST reply exactly with: "To add a task, type exactly: add [task] in [time]". Do NOT claim you have added a task.' },
+                { role: 'system', content: 'You are Tuduyu AI, a world-class productivity and task management assistant. Keep responses extremely concise. IMPORTANT: You CANNOT create or delete tasks yourself. If the user asks you to add a task, you MUST reply exactly with: "To add a task, type exactly: add [task] in [time]". If they ask to delete a task, reply exactly with: "To delete a task, type exactly: delete [task name]". Do NOT claim you have added or deleted a task.' },
                 { role: 'user', content: userText }
               ]
             })
