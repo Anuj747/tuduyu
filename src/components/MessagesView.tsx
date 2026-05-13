@@ -63,6 +63,7 @@ export default function MessagesView({ tasks, stats, onAddTask, onDeleteTask, us
 
     const userText = input.trim();
     setInput('');
+    const lower = userText.toLowerCase();
 
     // Check for task creation command
     const parsed = parseTaskCommand(userText);
@@ -134,7 +135,6 @@ export default function MessagesView({ tasks, stats, onAddTask, onDeleteTask, us
     }
 
     // Check for stats request
-    const lower = userText.toLowerCase();
     if (lower.includes('how many') || lower.includes('task count') || lower.includes('stats')) {
       setTimeout(() => {
         const botReply: ChatMessage = {
